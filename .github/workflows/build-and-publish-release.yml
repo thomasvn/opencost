@@ -59,7 +59,7 @@ jobs:
           echo "release version: $RELEASE_VERSION"
 
       - name: Checkout Repo
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7
         with:
           ref: 'refs/tags/v${{ steps.version_number.outputs.RELEASE_VERSION }}'
 

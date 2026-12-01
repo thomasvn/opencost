@@ -34,7 +34,7 @@ jobs:
     steps:
       - name: Checkout Repo (for version detection)
         if: github.event_name == 'workflow_run'
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -71,7 +71,7 @@ jobs:
           fi
 
       - name: Checkout Repo
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name != 'pull_request' && format('refs/tags/v{0}', steps.version_number.outputs.RELEASE_VERSION) || '' }}
 

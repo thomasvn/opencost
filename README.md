@@ -124,11 +124,13 @@ helm install opencost opencost/opencost \
 
 # Deploy with custom MCP port
 helm install opencost opencost/opencost \
+  --set opencost.mcp.enabled=true \
   --set opencost.mcp.port=9091
 
 # Deploy with debug logging
 helm install opencost opencost/opencost \
-  --set opencost.mcp.extraEnv.MCP_LOG_LEVEL=debug
+  --set opencost.mcp.enabled=true \
+  --set loglevel=debug
 ```
 
 #### Configuration Summary
@@ -137,8 +139,8 @@ helm install opencost opencost/opencost \
 |---------------|---------|-------------|
 | **Default** | `helm install opencost opencost/opencost` | MCP disabled by default |
 | **Enable** | `--set opencost.mcp.enabled=true` | Enable MCP server on port 8081 |
-| **Custom Port** | `--set opencost.mcp.port=9091` | Use different port |
-| **Debug Mode** | `--set opencost.mcp.extraEnv.MCP_LOG_LEVEL=debug` | Enable debug logging |
+| **Custom Port** | `--set opencost.mcp.enabled=true --set opencost.mcp.port=9091` | Use different port |
+| **Debug Mode** | `--set opencost.mcp.enabled=true --set loglevel=debug` | Enable debug logging |
 
 ### MCP Client Configuration
 
@@ -281,6 +283,24 @@ const efficiency = await mcpClient.callTool('get_efficiency', {
 ```
 
 For detailed setup instructions and advanced configuration, see the [Helm chart documentation](https://github.com/opencost/opencost-helm-chart/blob/main/charts/opencost/README.md#mcp-server).
+
+## Dependency updates
+
+Dependabot checks Go modules and GitHub Actions weekly. Related updates are
+grouped by update type, and `k8s.io/*` modules are grouped together. Verified
+patch updates may be approved automatically and merged after the required
+checks and branch protection rules pass. Before enabling automation, enable
+auto-merge and allow GitHub Actions to create and approve pull requests in the
+repository settings. Branch protection must require the intended CI checks and
+an approval, and dismiss stale approvals when new commits are pushed. The
+workflow uses `pull_request_target`, which GitHub blocks by default in public
+repositories, so add an Actions policy that allows the `pull_request_target`
+event for `.github/workflows/dependabot-auto-merge.yaml` without restricting
+actors. After configuring those settings, a maintainer can enable the
+automation by setting the repository Actions variable
+`DEPENDABOT_AUTO_MERGE_ENABLED` to `true`. Minor, major, and unclassified
+updates require human review. The separate Go version update workflow is not
+covered by this automation.
 
 ## Contributing
 

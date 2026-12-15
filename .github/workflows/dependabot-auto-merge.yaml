@@ -10,7 +10,7 @@ permissions: {}
 jobs:
   approve-and-auto-merge:
     # Enable only after branch protection and Actions permissions are configured.
-    if: github.repository == 'opencost/opencost' && vars.DEPENDABOT_AUTO_MERGE_ENABLED == 'true' && github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.repository == 'thomasvn/opencost' && vars.DEPENDABOT_AUTO_MERGE_ENABLED == 'true' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
